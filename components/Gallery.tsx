@@ -9,9 +9,12 @@ type Direzione = "sinistra" | "destra" | "su";
 export default function Gallery({
   foto,
   direzione = "su",
+  colonne = "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5",
 }: {
   foto: Foto[];
   direzione?: Direzione;
+  /** Classi Tailwind per il numero di colonne della griglia */
+  colonne?: string;
 }) {
   const [aperta, setAperta] = useState<number | null>(null);
   const [visibile, setVisibile] = useState(false);
@@ -59,7 +62,7 @@ export default function Gallery({
 
   return (
     <>
-      <div ref={gridRef} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div ref={gridRef} className={`grid gap-3 xl:gap-4 ${colonne}`}>
         {foto.map((f, i) => (
           <button
             key={f.src}
@@ -71,7 +74,7 @@ export default function Gallery({
               src={f.src}
               alt={f.alt}
               fill
-              sizes="(max-width: 640px) 50vw, 33vw"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
           </button>
@@ -90,7 +93,7 @@ export default function Gallery({
           >
             ×
           </button>
-          <div className="relative h-[80vh] w-full max-w-3xl">
+          <div className="relative h-[85vh] w-full max-w-7xl">
             <Image
               src={foto[aperta].src}
               alt={foto[aperta].alt}

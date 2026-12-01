@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function CamerePage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
+    <div className="contenitore py-16">
       <h1 className="text-center font-display text-4xl text-inchiostro sm:text-5xl">
         Le camere
       </h1>
@@ -23,34 +23,56 @@ export default function CamerePage() {
       {camere.map((c) => {
         const accento = c.accento === "petrolio" ? "text-petrolio border-petrolio" : "text-senape border-senape";
         return (
-          <section key={c.slug} id={c.slug} className="mt-20 scroll-mt-24">
-            <div className={`border-l-4 pl-5 ${accento}`}>
-              <h2 className="font-display text-3xl text-inchiostro sm:text-4xl">{c.nome}</h2>
-              <p className="mt-1 font-body text-inchiostro/60">{c.sottotitolo}</p>
+          <section
+            key={c.slug}
+            id={c.slug}
+            className="mt-20 scroll-mt-24 lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16"
+          >
+            {/* Su schermi grandi il testo resta fisso a sinistra mentre scorrono le foto */}
+            <div className="lg:col-span-4 xl:col-span-3">
+              <div className="lg:sticky lg:top-28">
+                <div className={`border-l-4 pl-5 ${accento}`}>
+                  <h2 className="font-display text-3xl text-inchiostro sm:text-4xl">{c.nome}</h2>
+                  <p className="mt-1 font-body text-inchiostro/60">{c.sottotitolo}</p>
+                </div>
+
+                <p className="mt-6 max-w-2xl font-body text-inchiostro/80">{c.descrizione}</p>
+
+                <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-body text-sm text-inchiostro/70 lg:flex-col">
+                  {c.dettagli.map((d) => (
+                    <li key={d} className="flex items-center gap-2">
+                      <span className={`h-1.5 w-1.5 rounded-full ${c.accento === "petrolio" ? "bg-petrolio" : "bg-senape"}`} />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 hidden lg:block">
+                  <WhatsAppButton
+                    label={`Chiedi disponibilità per ${c.nome}`}
+                    messaggio={`Ciao! Vorrei informazioni sulla disponibilità della camera ${c.nome} a Risvegliarsi.`}
+                    fixed={false}
+                    testoSempreVisibile
+                  />
+                </div>
+              </div>
             </div>
 
-            <p className="mt-6 max-w-2xl font-body text-inchiostro/80">{c.descrizione}</p>
-
-            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-body text-sm text-inchiostro/70">
-              {c.dettagli.map((d) => (
-                <li key={d} className="flex items-center gap-2">
-                  <span className={`h-1.5 w-1.5 rounded-full ${c.accento === "petrolio" ? "bg-petrolio" : "bg-senape"}`} />
-                  {d}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8">
-              <Gallery foto={c.galleria} direzione={c.slug === "verde" ? "sinistra" : "destra"} />
+            <div className="mt-8 lg:col-span-8 lg:mt-0 xl:col-span-9">
+              <Gallery
+                foto={c.galleria}
+                direzione={c.slug === "verde" ? "sinistra" : "destra"}
+                colonne="grid-cols-2 sm:grid-cols-3 2xl:grid-cols-4"
+              />
             </div>
           </section>
         );
       })}
 
-      <section className="mt-20">
+      <section className="mt-24">
         <h2 className="font-display text-3xl text-inchiostro sm:text-4xl">Altre foto</h2>
         <div className="mt-8">
-          <Gallery foto={galleriaComune} />
+          <Gallery foto={galleriaComune} colonne="grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6" />
         </div>
       </section>
 

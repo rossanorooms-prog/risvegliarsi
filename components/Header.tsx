@@ -19,7 +19,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-inchiostro/10 bg-crema/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
+      <div className="contenitore flex items-center justify-between py-4">
         <Link href="/" className="flex shrink-0 items-center gap-3" onClick={() => setAperto(false)}>
           <Image src="/images/logo.jpg" alt={site.nome} width={52} height={52} className="rounded-full" />
           <span className="whitespace-nowrap font-display text-xl tracking-wide text-inchiostro lg:text-2xl">{site.nome}</span>
@@ -52,7 +52,7 @@ export default function Header() {
 
       {aperto && (
         <div className="border-t border-oro/20 bg-crema">
-          <nav className="mx-auto flex max-w-6xl flex-col px-5 py-4 md:px-8">
+          <nav className="contenitore flex flex-col py-4">
             {/* Su schermi piccoli/medi mostriamo anche i link principali, dato che la nav orizzontale è nascosta */}
             {links.map((l) => (
               <Link

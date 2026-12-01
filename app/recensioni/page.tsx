@@ -56,16 +56,19 @@ export default function RecensioniPage() {
   }
 
   return (
-    <div className="mx-auto max-w-xl px-6 py-16">
-      <h1 className="text-center font-display text-4xl text-inchiostro sm:text-5xl">
+    <div className="contenitore py-16 lg:grid lg:grid-cols-12 lg:items-start lg:gap-16">
+      <div className="lg:col-span-5 lg:pt-6 xl:col-span-4 xl:col-start-2">
+      <h1 className="text-center font-display text-4xl text-inchiostro sm:text-5xl lg:text-left">
         Lascia una recensione
       </h1>
-      <p className="mx-auto mt-5 max-w-md text-center font-body text-inchiostro/70">
+      <div className="mx-auto mt-5 hidden h-px w-14 bg-oro/50 lg:block lg:mx-0" />
+      <p className="mx-auto mt-5 max-w-md text-center font-body text-inchiostro/70 lg:mx-0 lg:text-left lg:text-lg">
         Sei stato nostro ospite? Raccontaci com&apos;è andata — la tua recensione
         sarà pubblicata dopo una breve verifica.
       </p>
+      </div>
 
-      <form onSubmit={invia} className="mt-10 space-y-6">
+      <form onSubmit={invia} className="mx-auto mt-10 w-full max-w-xl space-y-6 lg:col-span-7 lg:mt-0 lg:max-w-none lg:rounded-2xl lg:border lg:border-inchiostro/10 lg:bg-white/50 lg:p-10 xl:col-span-6">
         <div>
           <label className="block font-body text-sm text-inchiostro/70">Il tuo nome</label>
           <input

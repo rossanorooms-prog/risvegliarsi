@@ -335,7 +335,7 @@ export default function AdminPage() {
   const cameraSelezionata = selezione ? camere.find((c) => c.slug === selezione.camera) : undefined;
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
+    <div className="contenitore py-16">
       <div className="flex items-center justify-between">
         <h1 className="font-display text-3xl text-inchiostro sm:text-4xl">Gestione disponibilità</h1>
         <button
@@ -376,7 +376,7 @@ export default function AdminPage() {
         </div>
       )}
 
-      <div className="mt-10 grid gap-10 sm:grid-cols-2">
+      <div className="mt-10 grid gap-10 sm:grid-cols-2 xl:gap-14 2xl:max-w-[1400px]">
         {camere.map((c) => {
           const giorniCamera = occupazioni[c.slug] || {};
           return (

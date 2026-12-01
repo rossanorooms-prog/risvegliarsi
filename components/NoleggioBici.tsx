@@ -23,16 +23,16 @@ const puntiForza = [
 export default function NoleggioBici({ sfondo = true }: { sfondo?: boolean }) {
   return (
     <section id="noleggio-bici" className={`${sfondo ? "bg-cremascura/50" : ""} scroll-mt-24 py-24`}>
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2 md:gap-16">
+      <div className="contenitore grid items-center gap-12 lg:grid-cols-12 xl:gap-20">
         {/* FOTO */}
-        <Reveal direzione="sinistra">
-          <div className="grid grid-cols-2 gap-3">
+        <Reveal direzione="sinistra" className="lg:col-span-6 xl:col-span-7">
+          <div className="grid grid-cols-2 gap-3 xl:gap-4">
             <div className="relative col-span-2 aspect-[4/3] overflow-hidden rounded-sm shadow-sm">
               <Image
                 src="/images/bici/bici-ingresso.jpg"
                 alt="Due e-bike a noleggio parcheggiate davanti alla porta d'ingresso di Risvegliarsi"
                 fill
-                sizes="(min-width: 768px) 50vw, 100vw"
+                sizes="(min-width: 1280px) 58vw, (min-width: 1024px) 50vw, 100vw"
                 className="object-cover object-bottom"
               />
             </div>
@@ -41,7 +41,7 @@ export default function NoleggioBici({ sfondo = true }: { sfondo?: boolean }) {
                 src="/images/bici/bici-fronte.jpg"
                 alt="Le e-bike con i fari accesi, pronte a partire"
                 fill
-                sizes="(min-width: 768px) 25vw, 50vw"
+                sizes="(min-width: 1024px) 25vw, 50vw"
                 className="object-cover"
               />
             </div>
@@ -50,7 +50,7 @@ export default function NoleggioBici({ sfondo = true }: { sfondo?: boolean }) {
                 src="/images/bici/bici-facciata.jpg"
                 alt="E-bike davanti alla facciata della struttura con persiane in legno"
                 fill
-                sizes="(min-width: 768px) 25vw, 50vw"
+                sizes="(min-width: 1024px) 25vw, 50vw"
                 className="object-cover"
               />
             </div>
@@ -58,7 +58,7 @@ export default function NoleggioBici({ sfondo = true }: { sfondo?: boolean }) {
         </Reveal>
 
         {/* TESTO */}
-        <div>
+        <div className="max-w-2xl lg:col-span-6 xl:col-span-5">
           <Reveal direzione="destra">
             <p className="font-body text-xs uppercase tracking-widest2 text-oro">Novità · Noleggio e-bike</p>
             <h2 className="mt-3 font-display text-4xl leading-tight text-inchiostro sm:text-5xl">

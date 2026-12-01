@@ -7,7 +7,9 @@ export const metadata: Metadata = {
 
 export default function CookiePage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16">
+    <div className="contenitore py-16 lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16">
+      <div className="lg:col-span-4 xl:col-span-3">
+      <div className="lg:sticky lg:top-28">
       <h1 className="font-display text-4xl text-inchiostro sm:text-5xl">
         Cookie Policy
       </h1>
@@ -15,7 +17,9 @@ export default function CookiePage() {
         Ultimo aggiornamento: {new Date().toLocaleDateString("it-IT", { year: "numeric", month: "long", day: "numeric" })}
       </p>
 
-      <div className="mt-10 space-y-8 font-body text-inchiostro/80">
+      </div>
+      </div>
+      <div className="mt-10 max-w-3xl space-y-8 font-body text-inchiostro/80 lg:col-span-8 lg:mt-0 xl:col-span-9 xl:max-w-4xl">
         <section>
           <h2 className="font-display text-2xl text-inchiostro">Cosa sono i cookie</h2>
           <p className="mt-3">

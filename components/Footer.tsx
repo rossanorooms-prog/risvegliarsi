@@ -7,7 +7,9 @@ const facebookUrl = "https://www.facebook.com/share/1K7nTnLnSc/";
 export default function Footer() {
   return (
     <footer className="border-t border-oro/20 bg-petrolioscuro py-12 text-crema">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
+      <div className="contenitore">
+        <div className="grid gap-10 lg:grid-cols-4 lg:gap-12">
+        <div>
         <div className="flex items-center gap-4">
           <p className="font-display text-3xl tracking-wide">{site.nome}</p>
           <a
@@ -27,8 +29,9 @@ export default function Footer() {
         </p>
 
         <div className="mt-8 h-px w-16 bg-oro/50" />
+        </div>
 
-        <div className="mt-8 grid gap-8 font-body text-sm text-crema/70 sm:grid-cols-3">
+        <div className="grid gap-8 font-body text-sm text-crema/70 sm:grid-cols-3 lg:col-span-3 lg:pt-2">
           <div>
             <p className="text-crema/40">Dove siamo</p>
             <a
@@ -70,8 +73,9 @@ export default function Footer() {
             </p>
           </div>
         </div>
+        </div>
 
-        <div className="mt-10 border-t border-crema/10 pt-6">
+        <div className="mt-10 flex flex-col gap-4 border-t border-crema/10 pt-6 md:flex-row md:items-center md:justify-between">
           <p className="font-body text-xs text-crema/50 space-x-3">
             <Link href="/privacy" className="hover:text-orochiaro">Privacy</Link>
             <span className="text-crema/20">·</span>
@@ -80,7 +84,7 @@ export default function Footer() {
             <Link href="/recensioni" className="hover:text-orochiaro">Lascia una recensione</Link>
           </p>
 
-          <p className="mt-4 font-body text-xs text-crema/30">
+          <p className="font-body text-xs text-crema/30">
             © {new Date().getFullYear()} {site.nome}. Tutti i diritti riservati.
           </p>
 
@@ -88,7 +92,7 @@ export default function Footer() {
             href="https://omnirasoft.it"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 font-body text-xs text-crema/40 transition hover:text-crema/70"
+            className="inline-flex items-center gap-2 font-body text-xs text-crema/40 transition hover:text-crema/70"
           >
             Powered by
             <Image src="/images/logo-omnirasoft.png" alt="Omnira Soft" width={100} height={21} />

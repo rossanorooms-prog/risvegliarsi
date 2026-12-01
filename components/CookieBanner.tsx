@@ -30,7 +30,7 @@ export default function CookieBanner() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-oro/30 bg-inchiostro px-5 py-4 text-crema shadow-lg">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+      <div className="mx-auto flex max-w-[1760px] flex-col items-center justify-between gap-4 sm:flex-row">
         <p className="text-center font-body text-sm text-crema/80 sm:text-left">
           Questo sito utilizza solo cookie tecnici necessari al funzionamento
           (es. per l&apos;area riservata amministratore). Consulta la{" "}

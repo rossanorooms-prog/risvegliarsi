@@ -70,33 +70,37 @@ export default function HomePage() {
       </section>
 
       {/* INTRO */}
-      <section className="mx-auto max-w-3xl px-6 py-24 text-center">
+      <section className="contenitore grid items-center gap-8 py-24 text-center lg:grid-cols-12 lg:gap-16 lg:text-left">
+        <div className="lg:col-span-7">
         <Reveal direzione="dissolvenza">
-          <p className="font-display text-3xl italic leading-snug text-inchiostro sm:text-4xl">
+          <p className="font-display text-3xl italic leading-snug text-inchiostro sm:text-4xl lg:text-5xl xl:text-6xl">
             Un rifugio raccolto nel cuore di {site.comune}, tra la Sila e il silenzio.
           </p>
         </Reveal>
         <Reveal direzione="dissolvenza" ritardoMs={150}>
-          <div className="mx-auto mt-6 h-px w-14 bg-oro/50" />
+          <div className="mx-auto mt-6 h-px w-14 bg-oro/50 lg:mx-0" />
         </Reveal>
+        </div>
+        <div className="lg:col-span-5 lg:border-l lg:border-oro/30 lg:pl-12">
         <Reveal direzione="su" ritardoMs={200}>
-          <p className="mx-auto mt-6 max-w-xl font-body text-inchiostro/70">
+          <p className="mx-auto max-w-xl font-body text-inchiostro/70 lg:mx-0 lg:text-lg">
             Due camere con bagno privato, parcheggio riservato e la cura dei dettagli
             che fa la differenza in un soggiorno.
           </p>
         </Reveal>
         <Reveal direzione="su" ritardoMs={320}>
-          <p className="mx-auto mt-4 max-w-xl font-body text-inchiostro/70">
+          <p className="mx-auto mt-4 max-w-xl font-body text-inchiostro/70 lg:mx-0 lg:text-lg">
             La struttura è stata finemente ristrutturata e ammodernata di recente,
             in un equilibrio curato tra elementi antichi restaurati e comfort
             moderni.
           </p>
         </Reveal>
+        </div>
       </section>
 
       {/* CAMERE */}
       <section className="bg-cremascura/50 py-24">
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="contenitore">
           <Reveal direzione="destra">
             <h2 className="mb-4 text-center font-display text-4xl text-inchiostro sm:text-5xl">
               Le camere
@@ -107,7 +111,7 @@ export default function HomePage() {
               Due atmosfere distinte, la stessa cura in ogni dettaglio.
             </p>
           </Reveal>
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div className="grid gap-8 sm:grid-cols-2 xl:gap-12">
             {camere.map((c, i) => {
               const accento = c.accento === "petrolio" ? "border-petrolio" : "border-senape";
               return (
@@ -135,7 +139,7 @@ export default function HomePage() {
       </section>
 
       {/* SERVIZI */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
+      <section className="contenitore py-24">
         <Reveal direzione="sinistra">
           <h2 className="mb-4 text-center font-display text-4xl text-inchiostro sm:text-5xl">
             Servizi
@@ -146,7 +150,7 @@ export default function HomePage() {
             Tutto quello che trovi incluso nel soggiorno.
           </p>
         </Reveal>
-        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-x-14">
           {servizi.map((s, i) => (
             <Reveal key={s.titolo} direzione="su" ritardoMs={(i % 3) * 100}>
               <div className="border-t border-oro/30 pt-4">

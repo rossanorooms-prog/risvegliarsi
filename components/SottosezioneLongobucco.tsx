@@ -12,7 +12,7 @@ export default function SottosezioneLongobuccoPage({
   contenuti: Meta[];
 }) {
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16">
+    <div className="contenitore py-16">
       <Link
         href="/longobucco"
         className="font-body text-sm text-inchiostro/50 underline decoration-inchiostro/20 underline-offset-4 hover:text-rosso"
@@ -29,7 +29,11 @@ export default function SottosezioneLongobuccoPage({
 
       <div className="mx-auto mt-4 h-px w-14 bg-oro/50" />
 
-      <div className="mt-14 grid gap-10 sm:grid-cols-2">
+      <div
+        className={`mt-14 grid gap-10 sm:grid-cols-2 xl:gap-x-14 ${
+          contenuti.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2 xl:grid-cols-4"
+        }`}
+      >
         {contenuti.map((m) => (
           <div key={m.titolo} className="border-t border-oro/30 pt-4">
             <p className="font-display text-xl text-inchiostro">{m.titolo}</p>

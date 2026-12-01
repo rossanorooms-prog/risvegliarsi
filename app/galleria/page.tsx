@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function GalleriaPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
+    <div className="contenitore py-16">
       <h1 className="text-center font-display text-4xl text-inchiostro sm:text-5xl">
         Galleria
       </h1>

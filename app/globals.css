@@ -49,3 +49,11 @@ body {
 .carosello-nascondi-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Contenitore unico del sito: sfrutta quasi tutta la larghezza della finestra
+   (fino a 1760px su schermi molto grandi), con margini che crescono con lo schermo. */
+@layer components {
+  .contenitore {
+    @apply mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-12 2xl:px-16;
+  }
+}
