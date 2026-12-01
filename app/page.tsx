@@ -6,6 +6,7 @@ import Reviews from "@/components/Reviews";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import RoomCarousel from "@/components/RoomCarousel";
 import Reveal from "@/components/Reveal";
+import NoleggioBici from "@/components/NoleggioBici";
 
 // Foto generali per la hero: facciate e ingressi, escludendo i primi piani
 // molto tecnici (comignolo, mensole in cotto) che rendono meglio nella
@@ -156,6 +157,9 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* NOLEGGIO E-BIKE */}
+      <NoleggioBici />
 
       {/* RECENSIONI */}
       <Reviews />

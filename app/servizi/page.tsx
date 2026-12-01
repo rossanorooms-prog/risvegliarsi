@@ -1,15 +1,17 @@
 import Image from "next/image";
 import { servizi } from "@/data/config";
+import NoleggioBici from "@/components/NoleggioBici";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Servizi — B&B Risvegliarsi Longobucco",
   description:
-    "Parcheggio privato, bagno privato in ogni camera, colazione dolce o salata, Smart TV e check-in immediato: tutti i servizi inclusi al B&B Risvegliarsi di Longobucco.",
+    "Parcheggio privato, bagno privato in ogni camera, colazione dolce o salata, Smart TV, check-in immediato e noleggio e-bike: tutti i servizi inclusi al B&B Risvegliarsi di Longobucco.",
 };
 
 export default function ServiziPage() {
   return (
+    <>
     <div className="mx-auto max-w-4xl px-6 py-16">
       <h1 className="text-center font-display text-4xl text-inchiostro sm:text-5xl">
         Servizi
@@ -42,5 +44,8 @@ export default function ServiziPage() {
         ))}
       </div>
     </div>
+
+    <NoleggioBici />
+    </>
   );
 }
